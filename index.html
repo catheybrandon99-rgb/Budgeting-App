@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Budget App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+
+<style>
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
+  background: #0f172a;
+  color: white;
+  display: flex;
+  justify-content: center;
+}
+.app {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+}
+h1 { text-align: center; }
+.card {
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 16px;
+  margin-bottom: 15px;
+}
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+}
+.remaining {
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+}
+.category {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #334155;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+<h1>💰 Budget App</h1>
+
+<div class="card">
+<label>Income</label>
+<input type="number" id="income" oninput="calc()">
+
+<label>Bills</label>
+<input type="number" id="bills" oninput="calc()">
+
+<div class="remaining" id="remaining">$0</div>
+</div>
+
+<div class="card">
+<div class="category"><span>Vacation</span><span id="vac">$0</span></div>
+<div class="category"><span>Spending</span><span id="sp">$0</span></div>
+<div class="category"><span>Investing</span><span id="inv">$0</span></div>
+<div class="category"><span>Holiday</span><span id="hol">$0</span></div>
+<div class="category"><span>Roth IRA</span><span id="roth">$0</span></div>
+</div>
+</div>
+
+<script>
+function calc(){
+let i = parseFloat(income.value)||0;
+let b = parseFloat(bills.value)||0;
+let r = i-b;
+
+remaining.innerText = "$"+r.toFixed(2);
+vac.innerText = "$"+(r*0.15).toFixed(2);
+sp.innerText = "$"+(r*0.30).toFixed(2);
+inv.innerText = "$"+(r*0.40).toFixed(2);
+hol.innerText = "$"+(r*0.05).toFixed(2);
+roth.innerText = "$"+(r*0.10).toFixed(2);
+}
+
+// register service worker
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+
+</body>
+</html>
